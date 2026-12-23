@@ -517,7 +517,10 @@
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify(payload)
                 });
-                setSyncBadge('Google Sheet সিঙ্কড', 'bg-emerald-500');
+                // সফলভাবে রিকোয়েস্ট পাঠানোর পর স্ট্যাটাস আপডেট
+                setTimeout(() => {
+                    setSyncBadge('Google Sheet সিঙ্কড', 'bg-emerald-500');
+                }, 400);
             } catch (err) {
                 console.error('Sheet sync error:', err);
                 setSyncBadge('অফলাইন (লোকাল সেভ)', 'bg-amber-500');
@@ -590,8 +593,9 @@
                     if (Array.isArray(data)) {
                         entries = data;
                         saveLocal();
+                        syncToSheet({ action: 'syncAll', entries });
                         renderAll();
-                        showToast('ব্যাকআপ সফলভাবে রিস্টোর হয়েছে');
+                        showToast('ব্যাকআপ সফলভাবে রিস্টোর ও শিটে সিঙ্ক হয়েছে');
                     } else {
                         showToast('সঠিক ব্যাকআপ ফাইল নয়');
                     }
